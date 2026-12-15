@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import StaffCoffeeReward from "./staff-coffee-reward";
 
 type Role = "server" | "manager" | "counter" | "admin";
 type Station = "kitchen" | "drinks";
@@ -31,7 +32,7 @@ function Login({ onLogin }: { onLogin: (username:string, password:string)=>Promi
   return <main className="login-page"><div className="login-card"><img className="login-logo" src="/logo.png" alt="B-deshi Café"/><div className="eyebrow">B-DESHI CAFÉ</div><h1>Staff sign in</h1><p className="subtle">Use your staff username to take orders or manage the counter.</p><form onSubmit={submit} className="login-form"><label>Username<input required value={email} onChange={e=>setEmail(e.target.value)} placeholder="your username" /></label><label>Password<input required type="password" value={password} onChange={e=>setPassword(e.target.value)} /></label>{error&&<div className="error">{error}</div>}<button className="submit" disabled={busy}>{busy?"Signing in…":"Sign in"}</button></form></div></main>
 }
 
-function StaffBadge({staff,onLogout}:{staff:Staff,onLogout:()=>void}){return <div className="staff"><div className="avatar">{staff.full_name.slice(0,2).toUpperCase()}</div><div><b>{staff.full_name}</b><div className="subtle">{staff.role}</div></div><button className="link-button" onClick={onLogout}>Log out</button></div>}
+function StaffBadge({staff,onLogout}:{staff:Staff,onLogout:()=>void}){return <div className="staff"><div className="avatar">{staff.full_name.slice(0,2).toUpperCase()}</div><div><b>{staff.full_name}</b><div className="subtle">{staff.role}</div></div><StaffCoffeeReward/><button className="link-button" onClick={onLogout}>Log out</button></div>}
 
 function ActiveOrdersView({mode,staffId}:{mode:"orders"|"tables";staffId:string}){
   const [orders,setOrders]=useState<Order[]>([]); const [loading,setLoading]=useState(true); const [error,setError]=useState(""); const [menu,setMenu]=useState<MenuItem[]>([]); const [editingId,setEditingId]=useState(""); const [busyId,setBusyId]=useState(""); const [transferTargets,setTransferTargets]=useState<Record<string,string>>({});
