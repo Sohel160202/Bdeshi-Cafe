@@ -291,6 +291,7 @@ h1 { margin:0; font-size:28px; } h2 { margin:0; font-size:18px; }
 .public-nav .review-nav-link { background:var(--terracotta); color:#fff; border-radius:999px; padding:10px 15px; }
 .public-nav .review-nav-link:hover { background:var(--coffee); color:#fff; }
 @media (max-width:700px) { .public-nav nav a.review-nav-link { display:inline-block; font-size:11px; padding:9px 12px; } .public-nav nav { gap:8px; } }
+@media (max-width:700px) { .public-nav nav a.rewards-nav-link { display:inline-block; } }
 
 .customer-fields { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:18px 0 8px; padding:14px; border:1px solid #eadfd5; border-radius:14px; background:#fffaf0; }
 .customer-fields label { display:grid; gap:6px; color:var(--coffee); font-size:12px; font-weight:700; }
@@ -344,3 +345,11 @@ h1 { margin:0; font-size:28px; } h2 { margin:0; font-size:18px; }
 
 .customer-history-header-actions { display:flex; align-items:center; gap:16px; }
 @media (max-width:700px) { .customer-history-header-actions { width:100%; justify-content:space-between; gap:8px; } .customer-history-header-actions .refresh { order:-1; } }
+
+.staff-reward-dialog { width: min(460px, calc(100% - 24px)); max-height: 85dvh; overflow: auto; margin: auto; color: var(--ink, #332219); }
+.staff-reward-dialog::backdrop { background: rgb(32 19 13 / 60%); }
+.staff-reward-form label { display: block; margin-bottom: 6px; font-weight: 700; }
+.staff-reward-form > div, .staff-reward-items li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.staff-reward-form input { flex: 1; min-width: 105px; padding: 10px 12px; border: 1px solid #dec6b5; border-radius: 8px; }
+.staff-reward-items { margin: 0; padding: 0; list-style: none; }
+.staff-reward-items li { justify-content: space-between; padding: 8px 0; }
