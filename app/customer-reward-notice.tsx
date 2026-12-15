@@ -4,7 +4,12 @@ import { useEffect, useState } from "react";
 import { normalizeRewardsMobile } from "../lib/rewards-mobile";
 import { supabase } from "../lib/supabase";
 
-export default function CustomerRewardNotice({ phone }: { phone: string }) {
+export default function CustomerRewardNotice({ phone, canRedeem, sending, onRedeem }: {
+  phone: string;
+  canRedeem: boolean;
+  sending: boolean;
+  onRedeem: () => void;
+}) {
   const mobile = normalizeRewardsMobile(phone);
   const [availableFor, setAvailableFor] = useState<string | null>(null);
 
@@ -33,11 +38,17 @@ export default function CustomerRewardNotice({ phone }: { phone: string }) {
   return (
     <div aria-live="polite" style={{ gridColumn: "1 / -1" }}>
       {mobile && mobile === availableFor && (
-        <p className="success" style={{ margin: 0 }}>
+        <div className="success" style={{ margin: 0 }}>
           <strong>Free coffee available</strong>
           <br />
-          After sending the order, open Rewards to redeem it.
-        </p>
+          {canRedeem ? (
+            <button className="refresh" type="button" disabled={sending} onClick={onRedeem}>
+              {sending ? "Sending order…" : "Send & redeem"}
+            </button>
+          ) : (
+            <span>Select a table and add an eligible coffee to redeem here.</span>
+          )}
+        </div>
       )}
     </div>
   );
