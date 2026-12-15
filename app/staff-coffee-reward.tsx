@@ -74,7 +74,7 @@ export default function StaffCoffeeReward({ ref, hideTrigger = false }: {
         onCancel={event => { if (busy) event.preventDefault(); }}
       >
         <div className="section-head">
-          <h2 id={titleId}>Redeem a free coffee</h2>
+          <h2 id={titleId}>Redeem a free hot coffee</h2>
           <button className="refresh" type="button" onClick={() => dialog.current?.close()} disabled={busy}>Close</button>
         </div>
         <form className="staff-reward-form" onSubmit={check}>
@@ -105,7 +105,7 @@ export default function StaffCoffeeReward({ ref, hideTrigger = false }: {
                     </li>
                   ))}
                 </ul>
-              ) : <p>Add an eligible coffee to the active order, then check again.</p>
+              ) : <p>Add an eligible hot coffee to the active order, then check again.</p>
             )}
           </div>
         )}

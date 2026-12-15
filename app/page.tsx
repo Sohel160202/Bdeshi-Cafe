@@ -66,8 +66,8 @@ function ServerView({staff,onLogout,manager=false}:{staff:Staff,onLogout:()=>voi
   const sendLock = useRef(false);
   const rewardDialog = useRef<StaffCoffeeRewardHandle>(null);
   const hasRewardCoffee = cart.some(item => !item.id.startsWith("demo-") && item.price > 0
-    && item.station === "drinks" && !/matcha/i.test(item.name)
-    && ["classic coffee", "flavour coffee", "cold coffee", "iced freddos", "coffee"].includes(item.category.toLowerCase()));
+    && item.station === "drinks" && !/matcha|affogato/i.test(item.name)
+    && ["classic coffee", "flavour coffee"].includes(item.category.toLowerCase()));
 
   async function submit(redeemAfterSend = false) {
     const client = supabase;

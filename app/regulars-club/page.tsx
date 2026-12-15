@@ -91,9 +91,9 @@ export default function RewardsPage() {
             ))}
           </div>
           <p className={styles.status} role="status">
-            {stamps === null ? "Complete 9 orders to earn a free coffee."
-              : remaining === 0 ? "You’ve earned a free coffee!"
-              : `${remaining} more ${remaining === 1 ? "visit" : "visits"} and earn a free coffee!`}
+            {stamps === null ? "Complete 9 orders to earn a free hot coffee."
+              : remaining === 0 ? "You’ve earned a free hot coffee!"
+              : `${remaining} more ${remaining === 1 ? "visit" : "visits"} and earn a free hot coffee!`}
           </p>
           <progress className={styles.progress} value={stamps ?? 0} max={goal} aria-label="Coffee stamps earned" />
         </section>
