@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
 import styles from "./rewards.module.css";
+import { normalizeRewardsMobile } from "../../lib/rewards-mobile";
 
 const goal = 9;
 
@@ -32,9 +33,8 @@ export default function RewardsPage() {
     event.preventDefault();
     if (busy) return;
     setError("");
-    const digits = phone.replace(/[০-৯]/g, digit => String("০১২৩৪৫৬৭৮৯".indexOf(digit)))
-      .replace(/[\s()+-]/g, "").replace(/^(?:00)?880/, "0");
-    if (!/^01[3-9][0-9]{8}$/.test(digits)) {
+    const digits = normalizeRewardsMobile(phone);
+    if (!digits) {
       setError("Enter a valid Bangladeshi mobile number, such as 01712345678.");
       return;
     }
@@ -91,9 +91,9 @@ export default function RewardsPage() {
             ))}
           </div>
           <p className={styles.status} role="status">
-            {stamps === null ? "Buy 9 qualifying coffees and earn a free one."
+            {stamps === null ? "Complete 9 orders to earn a free coffee."
               : remaining === 0 ? "You’ve earned a free coffee!"
-              : `${remaining} more ${remaining === 1 ? "coffee" : "coffees"} until your free one!`}
+              : `${remaining} more ${remaining === 1 ? "visit" : "visits"} and earn a free coffee!`}
           </p>
           <progress className={styles.progress} value={stamps ?? 0} max={goal} aria-label="Coffee stamps earned" />
         </section>
