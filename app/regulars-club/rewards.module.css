@@ -1,4 +1,5 @@
 .page {
+  --rewards-wine: #722f49;
   min-height: 100dvh;
   padding: 24px 12px;
   background: #a8b5a2;
@@ -47,14 +48,14 @@
   padding: 10px 13px;
 }
 .lookup input { flex: 1 1 150px; min-width: 0; border: 1px solid var(--line); background: var(--cream); color: inherit; }
-.lookup button, .menu { border: 0; background: var(--terracotta); color: var(--surface); font-weight: 700; }
-.lookup button:hover:enabled, .menu:hover { background: var(--coffee-dark); }
+.lookup button, .menu { border: 0; background: var(--rewards-wine); color: var(--surface); font-weight: 700; }
+.lookup button:hover:enabled, .menu:hover { background: color-mix(in srgb, var(--rewards-wine) 82%, black); }
 .lookup button { flex: 0 1 auto; cursor: pointer; }
 .lookup button:disabled { opacity: .7; cursor: wait; }
 .error { color: #9c2a1e; margin: 8px 0 0; }
 
 .card {
-  background: var(--terracotta);
+  background: var(--rewards-wine);
   color: var(--cream);
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -74,10 +75,10 @@
   color: var(--muted);
 }
 .stamps svg { width: 68%; height: 68%; }
-.stamps .earned { background: var(--terracotta); color: var(--surface); border-color: var(--cream); }
+.stamps .earned { background: var(--rewards-wine); color: var(--surface); border-color: var(--cream); }
 .stamps .gift { background: color-mix(in srgb, var(--gold) 14%, var(--cream)); color: var(--coffee); border-color: var(--gold); }
 .status { text-align: center; font-weight: 700; margin: 0 0 14px; }
-.progress { display: block; width: 100%; height: 8px; accent-color: var(--terracotta); }
+.progress { display: block; width: 100%; height: 8px; accent-color: var(--rewards-wine); }
 .menu { display: grid; place-items: center; margin-top: 20px; text-decoration: none; }
 .footer { color: #765746; text-align: center; margin: 13px 0 0; }
 
