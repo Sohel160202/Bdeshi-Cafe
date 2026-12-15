@@ -1,12 +1,19 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useId, useImperativeHandle, useRef, useState, type FormEvent, type Ref } from "react";
 import { supabase } from "../lib/supabase";
 
 type Coffee = { id: string; name: string; price: number };
 type Reward = { stamps: number; redeemed: boolean; items: Coffee[] };
 
-export default function StaffCoffeeReward() {
+export type StaffCoffeeRewardHandle = { openForOrder: (number: number) => void };
+
+export default function StaffCoffeeReward({ ref, hideTrigger = false }: {
+  ref?: Ref<StaffCoffeeRewardHandle>;
+  hideTrigger?: boolean;
+}) {
+  const titleId = useId();
+  const inputId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const [order, setOrder] = useState("");
   const [result, setResult] = useState<Reward | null>(null);
@@ -14,13 +21,16 @@ export default function StaffCoffeeReward() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  function open() {
-    setOrder("");
+  function open(number?: number) {
+    setOrder(number === undefined ? "" : String(number));
     setResult(null);
     setError("");
     setSuccess("");
     dialog.current?.showModal();
+    if (number !== undefined) void request(undefined, number);
   }
+
+  useImperativeHandle(ref, () => ({ openForOrder: open }));
 
   async function check(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -29,8 +39,7 @@ export default function StaffCoffeeReward() {
     await request();
   }
 
-  async function request(coffee?: Coffee) {
-    const number = Number(order);
+  async function request(coffee?: Coffee, number = Number(order)) {
     if (!supabase || busy || !Number.isSafeInteger(number) || number < 1) return;
     if (coffee && !window.confirm(`Apply a free ${coffee.name} to order #${number} and use 9 stamps?`)) return;
     setBusy(true);
@@ -57,21 +66,21 @@ export default function StaffCoffeeReward() {
 
   return (
     <>
-      <button className="link-button" type="button" onClick={open}>Rewards</button>
+      {!hideTrigger && <button className="link-button" type="button" onClick={() => open()}>Rewards</button>}
       <dialog
         ref={dialog}
         className="staff-reward-dialog panel"
-        aria-labelledby="staff-reward-title"
+        aria-labelledby={titleId}
         onCancel={event => { if (busy) event.preventDefault(); }}
       >
         <div className="section-head">
-          <h2 id="staff-reward-title">Redeem a free coffee</h2>
+          <h2 id={titleId}>Redeem a free coffee</h2>
           <button className="refresh" type="button" onClick={() => dialog.current?.close()} disabled={busy}>Close</button>
         </div>
         <form className="staff-reward-form" onSubmit={check}>
-          <label htmlFor="staff-reward-order">Active order number</label>
+          <label htmlFor={inputId}>Active order number</label>
           <div>
-            <input id="staff-reward-order" type="number" inputMode="numeric" min={1} step={1} required value={order}
+            <input id={inputId} type="number" inputMode="numeric" min={1} step={1} required value={order}
               disabled={busy} onChange={event => {
                 setOrder(event.target.value);
                 setResult(null);
