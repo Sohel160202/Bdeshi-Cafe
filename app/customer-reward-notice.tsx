@@ -39,14 +39,14 @@ export default function CustomerRewardNotice({ phone, canRedeem, sending, onRede
     <div aria-live="polite" style={{ gridColumn: "1 / -1" }}>
       {mobile && mobile === availableFor && (
         <div className="success" style={{ margin: 0 }}>
-          <strong>Free coffee available</strong>
+          <strong>Free hot coffee available</strong>
           <br />
           {canRedeem ? (
             <button className="refresh" type="button" disabled={sending} onClick={onRedeem}>
               {sending ? "Sending order…" : "Send & redeem"}
             </button>
           ) : (
-            <span>Select a table and add an eligible coffee to redeem here.</span>
+            <span>Select a table and add an eligible hot coffee to redeem here.</span>
           )}
         </div>
       )}
