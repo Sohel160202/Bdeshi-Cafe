@@ -1,7 +1,7 @@
 .page {
   min-height: 100dvh;
   padding: 24px 12px;
-  background: #fffdf8;
+  background: #a8b5a2;
   color: var(--ink);
 }
 
@@ -54,15 +54,15 @@
 .error { color: #9c2a1e; margin: 8px 0 0; }
 
 .card {
-  background: var(--cream);
-  color: var(--coffee-dark);
+  background: #541e2e;
+  color: var(--cream);
   border: 1px solid var(--line);
   border-radius: 22px;
   padding: clamp(14px, 4.5vw, 24px);
 }
 .cardHeader { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .cardHeader h2 { margin: 0; font-size: clamp(20px, 5vw, 28px); color: inherit; }
-.cardHeader strong { color: var(--coffee); font-size: 23px; }
+.cardHeader strong { color: var(--cream); font-size: 23px; }
 .stamps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(5px, 2vw, 13px); margin: 20px 0; }
 .stamps span {
   display: grid;
