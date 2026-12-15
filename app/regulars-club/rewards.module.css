@@ -1,25 +1,30 @@
 .page {
-  --rewards-wine: #722f49;
+  --rewards-wine: #60263b;
+  --rewards-cream: #fff9f0;
+  --rewards-gold: #d6ad6a;
+  --rewards-sage: #a8b5a2;
   min-height: 100dvh;
-  padding: 24px 12px;
-  background: #a8b5a2;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 5vw, 48px) 12px;
+  background: #f5efe5;
   color: var(--ink);
 }
 
 .sheet {
-  max-width: 530px;
-  margin: 0 auto;
+  width: min(100%, 530px);
   padding: clamp(16px, 5vw, 32px);
+  border: 1px solid #e8dac9;
   border-radius: 28px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 12px 30px rgb(90 40 25 / 7%);
+  background: var(--rewards-cream);
+  box-shadow: 0 16px 45px rgb(90 40 25 / 9%);
 }
 
 .header {
+  position: relative;
   text-align: center;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 18px;
+  padding: 8px 0 24px;
 }
 
 .brand {
@@ -30,55 +35,115 @@
 }
 
 .header h1 {
-  margin: 6px 0 0;
+  margin: 10px 0 0;
   text-transform: uppercase;
-  letter-spacing: .12em;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--coffee);
+  letter-spacing: .16em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rewards-wine);
 }
 
-.form { margin: 20px 0; }
-.form label { display: block; margin-bottom: 7px; font-weight: 700; }
+/* Small line-drawn beans frame the wordmark. */
+.header::before,
+.header::after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  width: clamp(15px, 4vw, 23px);
+  height: clamp(22px, 5vw, 32px);
+  border: 2px solid var(--rewards-sage);
+  border-radius: 64% 42% 58% 44%;
+  background: linear-gradient(78deg, transparent 45%, var(--rewards-sage) 46% 52%, transparent 53%);
+  pointer-events: none;
+}
+
+.header::before { left: 12%; transform: rotate(-36deg); }
+.header::after { right: 12%; top: 42px; transform: rotate(39deg) scale(.8); }
+
+.form { margin: 22px 0; }
+.form label { display: block; margin-bottom: 8px; font-weight: 700; }
 .lookup { display: flex; flex-wrap: wrap; gap: 8px; }
-.lookup input, .lookup button, .menu {
+.lookup input, .lookup button {
   border-radius: 11px;
   min-height: 46px;
   font: inherit;
   padding: 10px 13px;
 }
-.lookup input { flex: 1 1 150px; min-width: 0; border: 1px solid var(--line); background: var(--cream); color: inherit; }
-.lookup button, .menu { border: 0; background: var(--rewards-wine); color: var(--surface); font-weight: 700; }
-.lookup button:hover:enabled, .menu:hover { background: color-mix(in srgb, var(--rewards-wine) 82%, black); }
-.lookup button { flex: 0 1 auto; cursor: pointer; }
+.lookup input { flex: 1 1 150px; min-width: 0; border: 1px solid #ddccbd; background: var(--surface); color: inherit; }
+.lookup button { border: 0; background: var(--rewards-wine); color: var(--surface); font-weight: 700; cursor: pointer; }
+.lookup button:hover:enabled { background: #47192a; }
 .lookup button:disabled { opacity: .7; cursor: wait; }
 .error { color: #9c2a1e; margin: 8px 0 0; }
 
 .card {
+  position: relative;
+  isolation: isolate;
   background: var(--rewards-wine);
-  color: var(--cream);
-  border: 1px solid var(--line);
+  color: var(--rewards-cream);
   border-radius: 22px;
-  padding: clamp(14px, 4.5vw, 24px);
+  padding: clamp(18px, 4.5vw, 28px);
 }
+
+/* Short steam curls sit in the open space above the stamps. */
+.card::before, .card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 15px;
+  inset-inline-end: 23%;
+  width: 13px;
+  height: 30px;
+  border-inline-start: 1px solid rgb(255 249 240 / 24%);
+  border-radius: 55% 45% 45% 55%;
+  transform: rotate(22deg);
+  pointer-events: none;
+}
+.card::after { inset-block-start: 19px; inset-inline-end: calc(23% - 10px); height: 22px; }
+
 .cardHeader { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.cardHeader h2 { margin: 0; font-size: clamp(20px, 5vw, 28px); color: inherit; }
-.cardHeader strong { color: var(--cream); font-size: 23px; }
-.stamps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(5px, 2vw, 13px); margin: 20px 0; }
+.cardHeader h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(21px, 5vw, 29px); color: inherit; }
+.cardHeader strong { color: #f0ca8b; font-size: 23px; font-variant-numeric: tabular-nums; }
+.stamps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 2.2vw, 13px); margin: 24px 0 20px; }
 .stamps span {
   display: grid;
   place-items: center;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
+  border: 1px solid rgb(255 249 240 / 43%);
+  color: #ebcbd0;
 }
-.stamps svg { width: 68%; height: 68%; }
-.stamps .earned { background: var(--rewards-wine); color: var(--surface); border-color: var(--cream); }
-.stamps .gift { background: color-mix(in srgb, var(--gold) 14%, var(--cream)); color: var(--coffee); border-color: var(--gold); }
+.stamps svg { width: 62%; height: 62%; }
+.stamps .earned { background: var(--rewards-gold); color: #392022; border-color: var(--rewards-gold); }
+.stamps .gift { background: rgb(214 173 106 / 16%); color: #f0ca8b; border-color: var(--rewards-gold); }
 .status { text-align: center; font-weight: 700; margin: 0 0 14px; }
-.progress { display: block; width: 100%; height: 8px; accent-color: var(--rewards-wine); }
-.menu { display: grid; place-items: center; margin-top: 20px; text-decoration: none; }
-.footer { color: #765746; text-align: center; margin: 13px 0 0; }
+.progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #824c5d;
+  accent-color: var(--rewards-gold);
+}
+.progress::-webkit-progress-bar { background: #824c5d; }
+.progress::-webkit-progress-value { border-radius: 999px; background: var(--rewards-gold); }
+.progress::-moz-progress-bar { border-radius: 999px; background: var(--rewards-gold); }
 
+.menu {
+  display: table;
+  padding: 8px 4px;
+  margin: 14px auto 0;
+  color: var(--rewards-wine);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.menu:hover { color: #47192a; text-decoration-thickness: 2px; }
+.footer { color: #765746; text-align: center; margin: 5px 0 0; }
+
+@media (max-width: 350px) {
+  .lookup button { flex: 1 1 auto; }
+  .card::before, .card::after { display: none; }
+}
