@@ -60,7 +60,14 @@ export default function RewardsPage() {
     <main className={styles.page}>
       <div className={styles.sheet}>
         <header className={styles.header}>
-          <Link href="/" className={styles.brand}>BDESHI CAFÉ</Link>
+          <Link href="/" className={styles.brand} aria-label="B-deshi Cafe home">
+            <span style={{ display: "block", color: "var(--ink)" }}>
+              B-<span lang="bn" style={{ fontFamily: '"Noto Sans Bengali", "Nirmala UI", "Bangla Sangam MN", sans-serif' }}>দেশী</span>
+            </span>
+            <span style={{ display: "block", color: "var(--ink)", fontFamily: "Georgia, serif", fontStyle: "italic", fontSize: "0.66em", fontWeight: 600, lineHeight: 1.2 }}>
+              Cafe
+            </span>
+          </Link>
           <h1>The Regulars Club</h1>
         </header>
         <form onSubmit={lookup} className={styles.form}>
